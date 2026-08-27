@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InvoiceGuard | Smart Invoice Validation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <h2>
+                    Invoice<span>Guard</span>
+                </h2>
+
+                <small>
+                    SMART FINANCE VALIDATION
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="search-box">
+
+            🔍
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search invoice, supplier..."
+            >
+
+        </div>
+
+
+        <div class="profile">
+
+            <span class="notification">
+                🔔
+            </span>
+
+            <div class="avatar">
+                AP
+            </div>
+
+            <div>
+
+                <strong>
+                    Accounts Team
+                </strong>
+
+                <small>
+                    Finance Department
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="menu">
+
+        <a href="#" class="active">
+            Dashboard
+        </a>
+
+        <a href="#invoices">
+            Invoices
+        </a>
+
+        <a href="#invoices">
+            Pending Review
+        </a>
+
+        <a href="#invoices">
+            Mismatched
+        </a>
+
+        <a href="#">
+            Analytics
+        </a>
+
+    </nav>
+
+
+
+    <!-- MAIN -->
+
+    <main>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div>
+
+                <span class="hero-tag">
+                    ⚡ THREE-WAY MATCHING
+                </span>
+
+                <h1>
+                    Validate invoices before payment.
+                </h1>
+
+                <p>
+                    Automatically compare purchase orders,
+                    goods receipts and supplier invoices
+                    before approving payment.
+                </p>
+
+                <button
+                    onclick="scrollToInvoices()"
+                    class="hero-button"
+                >
+                    Review Invoices →
+                </button>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <span>
+                    PAYMENT VALIDATION STATUS
+                </span>
+
+                <h2 id="heroPending">
+                    0
+                </h2>
+
+                <p>
+                    Invoices waiting for review
+                </p>
+
+                <div class="progress">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <p>Total Invoices</p>
+
+                    <h2 id="totalInvoices">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p>Matched</p>
+
+                    <h2 id="matchedInvoices">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    ⚠
+                </div>
+
+                <div>
+
+                    <p>Mismatched</p>
+
+                    <h2 id="mismatchedInvoices">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    ⏳
+                </div>
+
+                <div>
+
+                    <p>Pending</p>
+
+                    <h2 id="pendingInvoices">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- INVOICE SECTION -->
+
+        <section
+            id="invoices"
+            class="invoice-section"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <span>
+                        INVOICE MANAGEMENT
+                    </span>
+
+                    <h2>
+                        Supplier Invoices
+                    </h2>
+
+                    <p>
+                        Review invoices using three-way matching.
+                    </p>
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Invoices
+                    </option>
+
+                    <option value="Matched">
+                        Matched
+                    </option>
+
+                    <option value="Mismatched">
+                        Mismatched
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- CARDS -->
+
+            <div
+                id="invoiceGrid"
+                class="invoice-grid"
+            >
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- MODAL -->
+
+    <div
+        id="modal"
+        class="modal"
+    >
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span>
+                        INVOICE VALIDATION
+                    </span>
+
+                    <h2>
+                        Three-Way Match
+                    </h2>
+
+                </div>
+
+
+                <button
+                    onclick="closeModal()"
+                    class="close-btn"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+
+            <div
+                id="invoiceDetails"
+            >
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- TOAST -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+
+        <div
+            id="toastIcon"
+            class="toast-icon"
+        >
+            ✓
+        </div>
+
+
+        <div>
+
+            <strong
+                id="toastTitle"
+            >
+                Success
+            </strong>
+
+            <p
+                id="toastMessage"
+            >
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
